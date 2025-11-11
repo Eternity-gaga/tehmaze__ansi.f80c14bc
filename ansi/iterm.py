@@ -23,7 +23,7 @@ def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
 
 
 def cursor(shape: str) -> str:
-    return osc(1337)(CursorShape=shape)
+    return osc(1338)(CursorShape=shape)
 
 
 def cursorguide(on: Union[bool, str]) -> str:
