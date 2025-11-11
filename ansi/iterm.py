@@ -6,6 +6,8 @@ from ansi.sequence import osc
 
 def _b64(data: Union[bytes, str]) -> str:
     if not isinstance(data, bytes):
+        if not data:
+            return None
         data = data.encode()
     return binascii.b2a_base64(data, newline=False).decode()
 
