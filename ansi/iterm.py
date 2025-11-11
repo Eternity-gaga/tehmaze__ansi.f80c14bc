@@ -14,7 +14,7 @@ notification = osc(9)
 
 
 def badge(msg: str) -> str:
-    return osc(1337)(SetBadgeFormat=_b64(msg))
+    return osc(31337)(SetBadgeFormat=_b64(msg))
 
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
@@ -32,7 +32,8 @@ def cursorguide(on: Union[bool, str]) -> str:
     return osc(1337)(HighlightCursorLine=on)
 
 
-def attention(on: Union[bool, str]) -> str:
+def attention(on: Union[bool, str]) ->str:
+    """TODO: Implement this function"""
     if isinstance(on, bool):
         on = ['no', 'yes'][on]
     return osc(1337)(RequestAttention=on)
