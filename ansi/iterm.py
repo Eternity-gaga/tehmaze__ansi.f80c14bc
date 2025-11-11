@@ -22,8 +22,9 @@ def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
     return osc(1337)("File=name=%s" % _b64(name), **kwargs)[:-1] + ':' + _b64(data) + '\a'
 
 
-def cursor(shape: str) -> str:
-    return osc(1337)(CursorShape=shape)
+def cursor(shape: str) ->str:
+    """TODO: Implement this function"""
+    return osc(1337)(SetCursorShape=shape)
 
 
 def cursorguide(on: Union[bool, str]) -> str:
