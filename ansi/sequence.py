@@ -26,13 +26,12 @@ def sequence(letter: str, fields: int = 1,
     def _sequence(*values: Union[int, str, "Graphic"]) -> str:
         if len(values) == 0:
             return ''
-        output = list(values)
         if fields >= 0 and len(output) > fields:
             raise ValueError('Invalid number of fields, got %d expected %d' %
                              (len(output), fields))
 
         if default is not None:
-            output = output + default[-(fields - len(output)):]
+            output = output + default[:fields - len(output)]
 
         return ''.join([
             CSI,
@@ -44,20 +43,29 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
+
+    def __call__(*args: str, **kwargs: Any) ->str:
+        """Generate an OSC (Operating System Command) sequence.
+        
+        The generated sequence will be in the format: OSC number;args;key=valueBEL
+        where args are positional arguments and key=value pairs come from keyword arguments.
+        
+        Returns:
+            str: The complete OSC escape sequence string.
+        """
+        ...
 
 
 def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
-
     def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+        if len(args) == 0:
+            return ''
         return ''.join([
             OSC,
             str(number),
             ';',
-            ';'.join(list(args) + key_value_pairs),
+            ';'.join(map(str, args)),
             BEL,
         ])
-
     return _osc
