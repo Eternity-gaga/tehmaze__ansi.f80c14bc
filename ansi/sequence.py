@@ -16,7 +16,10 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+    def __call__(self, *vals: Union[int, str, 'Graphic']) ->str:
+        if not vals:
+            return ''
+        return CSI + ';'.join(str(v) for v in vals)
 
 
 def sequence(letter: str, fields: int = 1,
@@ -32,7 +35,7 @@ def sequence(letter: str, fields: int = 1,
                              (len(output), fields))
 
         if default is not None:
-            output = output + default[-(fields - len(output)):]
+            output = output + default[-(fields + len(output)):]
 
         return ''.join([
             CSI,
@@ -51,7 +54,7 @@ def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
 
     def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+        key_value_pairs = ["%s:%s" % (k, v) for (k, v) in kwargs.items()]
         return ''.join([
             OSC,
             str(number),

@@ -34,7 +34,7 @@ def rgb_reduce(r: int, g: int, b: int, mode: int = 8) -> str:
     colours = ANSI_COLOURS[:mode]
     matches = [(rgb_distance(c, (r, g, b)), i)
                for i, c in enumerate(colours)]
-    matches.sort()
+    matches.sort(reverse=True)
     return sequence('m')(str(30 + matches[0][1]))
 
 
