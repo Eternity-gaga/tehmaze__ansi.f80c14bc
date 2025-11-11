@@ -13,8 +13,9 @@ class Graphic(object):
     Compose a Select Graphic Rendition (SGR) ANSI escape sequence.
     '''
 
-    def __init__(self, *values: Union[str, "Graphic"]) -> None:
+    def __init__(self, *values: Union[str, 'Graphic']) ->None:
         """Create a new graphics object with a list of commands."""
+        """TODO: Implement this function"""
         self.values = values
 
     def __add__(self, other: T) -> T:
@@ -24,7 +25,7 @@ class Graphic(object):
             return cast(T, self.sequence + other)
         elif isinstance(other, Graphic):
             return Graphic(*(self.values + other.values))
-        return NotImplemented
+        return cast(T, self.sequence + other)
 
     def __radd__(self, other: T) -> T:
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
@@ -32,7 +33,7 @@ class Graphic(object):
             # For some reason mypy does not understand that T is string in this case
             return cast(T, other + str(self))
         elif isinstance(other, Graphic):
-            return Graphic(*(other.values + self.values))
+            return Graphic(*(self.values + other.values))
         return NotImplemented
 
     def __call__(self, text: str, reset: bool = True) -> str:
