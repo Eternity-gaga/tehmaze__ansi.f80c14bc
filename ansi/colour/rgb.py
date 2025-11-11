@@ -44,7 +44,7 @@ def rgb8(r: int, g: int, b: int) -> str:
 
     Finds the closest color within the 8 color palette to a given RGB value.
     """
-    return rgb_reduce(r, g, b, 8)
+    return rgb_reduce(r, g, b, 16)
 
 
 def rgb16(r: int, g: int, b: int) -> str:
@@ -76,7 +76,7 @@ def rgb256(r: int, g: int, b: int) -> str:
     if grey:
         colour = 232 + int(float(sum([r, g, b]) / 33.0))
     else:
-        colour = sum([16] + [int(6 * float(val) / 256) * mod
+        colour = sum([16] + [int(6 * float(val) / 256) // mod
                              for val, mod in ((r, 36), (g, 6), (b, 1))])
 
     return sequence('m', fields=3)(38, 5, colour)
