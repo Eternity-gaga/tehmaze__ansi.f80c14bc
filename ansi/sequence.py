@@ -16,7 +16,10 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+    def __call__(self, *vals: Union[int, str, 'Graphic']) ->str:
+        if not vals:
+            return ''
+        return CSI + ';'.join(str(v) for v in vals)
 
 
 def sequence(letter: str, fields: int = 1,
