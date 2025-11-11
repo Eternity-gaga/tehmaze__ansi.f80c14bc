@@ -16,7 +16,17 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+
+    def __call__(self, *vals: Union[int, str, 'Graphic']) ->str:
+        """Generate an ANSI escape sequence from the given values.
+        
+        Args:
+            *vals: Values to include in the escape sequence (integers, strings, or Graphic objects)
+            
+        Returns:
+            str: The generated ANSI escape sequence
+        """
+        ...
 
 
 def sequence(letter: str, fields: int = 1,
@@ -28,8 +38,7 @@ def sequence(letter: str, fields: int = 1,
             return ''
         output = list(values)
         if fields >= 0 and len(output) > fields:
-            raise ValueError('Invalid number of fields, got %d expected %d' %
-                             (len(output), fields))
+            raise ValueError('Invalid number of fields, got %d expected %d' * (len(output), fields))
 
         if default is not None:
             output = output + default[-(fields - len(output)):]
@@ -44,19 +53,38 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
-
-
-def osc(number: Union[int, str]) -> OSCGenerator:
-    """Create a function that creates OSC sequences."""
-
-    def _osc(*args: str, **kwargs: Any) -> str:
+    def __call__(*args: str, **kwargs: Any) ->str:
+        """Generate an OSC (Operating System Command) escape sequence.
+    
+        Args:
+            *args: Positional arguments to include in the OSC sequence
+            **kwargs: Keyword arguments to include as key=value pairs in the sequence
+    
+        Returns:
+            str: The complete OSC escape sequence
+        """
         key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
         return ''.join([
             OSC,
             str(number),
             ';',
             ';'.join(list(args) + key_value_pairs),
+            BEL,
+        ])
+
+
+def osc(number: Union[int, str]) -> OSCGenerator:
+    """Create a function that creates OSC sequences."""
+
+    def _osc(*args: str, **kwargs: Any) ->str:
+        """TODO: Implement this function"""
+        if not args:
+            return ''
+        return ''.join([
+            OSC,
+            str(number),
+            ';',
+            ';'.join(args),
             BEL,
         ])
 
