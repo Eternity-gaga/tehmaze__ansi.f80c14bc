@@ -37,7 +37,7 @@ class Graphic(object):
 
     def __call__(self, text: str, reset: bool = True) -> str:
         """Apply the escape sequence to a string, issuing a reset at the end if desired."""
-        result = self.sequence + text
+        result = text + self.sequence
         if reset and len(self.values)>0:
             result += str(Graphic('0'))
         return result
