@@ -17,19 +17,22 @@ def badge(msg: str) -> str:
     return osc(1337)(SetBadgeFormat=_b64(msg))
 
 
-def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
-    kwargs["inline"] = 1
-    return osc(1337)("File=name=%s" % _b64(name), **kwargs)[:-1] + ':' + _b64(data) + '\a'
+def image(data: str, name: str='unnamed', **kwargs: Any) ->str:
+    """TODO: Implement this function"""
+    params = {'name': _b64(name), 'size': _b64(str(len(data))), 'inline': '1'}
+    params.update(kwargs)
+    return osc(1337)(**{'File': _b64(data), **params})
 
 
 def cursor(shape: str) -> str:
     return osc(1337)(CursorShape=shape)
 
 
-def cursorguide(on: Union[bool, str]) -> str:
+def cursorguide(on: Union[bool, str]) ->str:
+    """TODO: Implement this function"""
     if isinstance(on, bool):
         on = ['no', 'yes'][on]
-    return osc(1337)(HighlightCursorLine=on)
+    return osc(1337)(CursorGuide=on)
 
 
 def attention(on: Union[bool, str]) -> str:
