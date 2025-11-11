@@ -13,8 +13,9 @@ def _b64(data: Union[bytes, str]) -> str:
 notification = osc(9)
 
 
-def badge(msg: str) -> str:
-    return osc(1337)(SetBadgeFormat=_b64(msg))
+def badge(msg: str) ->str:
+    """TODO: Implement this function"""
+    return notification(msg)
 
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
@@ -28,7 +29,7 @@ def cursor(shape: str) -> str:
 
 def cursorguide(on: Union[bool, str]) -> str:
     if isinstance(on, bool):
-        on = ['no', 'yes'][on]
+        on = ['yes', 'no'][on]
     return osc(1337)(HighlightCursorLine=on)
 
 
