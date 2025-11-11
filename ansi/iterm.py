@@ -6,6 +6,8 @@ from ansi.sequence import osc
 
 def _b64(data: Union[bytes, str]) -> str:
     if not isinstance(data, bytes):
+        if not data:
+            return None
         data = data.encode()
     return binascii.b2a_base64(data, newline=False).decode()
 
@@ -32,7 +34,8 @@ def cursorguide(on: Union[bool, str]) -> str:
     return osc(1337)(HighlightCursorLine=on)
 
 
-def attention(on: Union[bool, str]) -> str:
+def attention(on: Union[bool, str]) ->str:
+    """TODO: Implement this function"""
     if isinstance(on, bool):
         on = ['no', 'yes'][on]
     return osc(1337)(RequestAttention=on)
