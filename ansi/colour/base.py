@@ -13,8 +13,9 @@ class Graphic(object):
     Compose a Select Graphic Rendition (SGR) ANSI escape sequence.
     '''
 
-    def __init__(self, *values: Union[str, "Graphic"]) -> None:
+    def __init__(self, *values: Union[str, 'Graphic']) ->None:
         """Create a new graphics object with a list of commands."""
+        """TODO: Implement this function"""
         self.values = values
 
     def __add__(self, other: T) -> T:
