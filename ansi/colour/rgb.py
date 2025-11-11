@@ -34,7 +34,7 @@ def rgb_reduce(r: int, g: int, b: int, mode: int = 8) -> str:
     colours = ANSI_COLOURS[:mode]
     matches = [(rgb_distance(c, (r, g, b)), i)
                for i, c in enumerate(colours)]
-    matches.sort()
+    matches.sort(reverse=True)
     return sequence('m')(str(30 + matches[0][1]))
 
 
@@ -65,13 +65,6 @@ def rgb256(r: int, g: int, b: int) -> str:
     grey = False
     poss = True
     step = 2.5
-
-    while poss:  # As long as the colour could be grey scale
-        if r < step or g < step or b < step:
-            grey = r < step and g < step and b < step
-            poss = False
-
-        step += 42.5
 
     if grey:
         colour = 232 + int(float(sum([r, g, b]) / 33.0))
