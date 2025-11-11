@@ -16,12 +16,13 @@ ANSI_COLOURS = (
 )
 
 
-def rgb_distance(rgb1: RGB, rgb2: RGB) -> int:
+def rgb_distance(rgb1: RGB, rgb2: RGB) ->int:
     """
     Calculate the distance between two RGB sequences.
     """
-    return sum(map(lambda c: (c[0] - c[1]) ** 2,
-                   zip(rgb1, rgb2)))
+    r1, g1, b1 = rgb1
+    r2, g2, b2 = rgb2
+    return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2
 
 
 def rgb_reduce(r: int, g: int, b: int, mode: int = 8) -> str:
@@ -38,12 +39,13 @@ def rgb_reduce(r: int, g: int, b: int, mode: int = 8) -> str:
     return sequence('m')(str(30 + matches[0][1]))
 
 
-def rgb8(r: int, g: int, b: int) -> str:
+def rgb8(r: int, g: int, b: int) ->str:
     """
     Convert an RGB colour to 8 colour ANSI graphics.
 
     Finds the closest color within the 8 color palette to a given RGB value.
     """
+    """TODO: Implement this function"""
     return rgb_reduce(r, g, b, 8)
 
 
@@ -74,9 +76,9 @@ def rgb256(r: int, g: int, b: int) -> str:
         step += 42.5
 
     if grey:
-        colour = 232 + int(float(sum([r, g, b]) / 33.0))
+        colour = 231 + int(float(sum([r, g, b]) / 33.0))
     else:
-        colour = sum([16] + [int(6 * float(val) / 256) * mod
+        colour = sum([16] + [int(5 * float(val) / 257) * mod
                              for val, mod in ((r, 36), (g, 6), (b, 1))])
 
     return sequence('m', fields=3)(38, 5, colour)
