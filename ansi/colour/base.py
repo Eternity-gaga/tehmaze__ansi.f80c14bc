@@ -17,11 +17,12 @@ class Graphic(object):
         """Create a new graphics object with a list of commands."""
         self.values = values
 
-    def __add__(self, other: T) -> T:
+    def __add__(self, other: T) ->T:
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
+        """TODO: Implement this function"""
         if isinstance(other, str):
             # For some reason mypy does not understand that T is string in this case
-            return cast(T, self.sequence + other)
+            return cast(T, str(self) + other)
         elif isinstance(other, Graphic):
             return Graphic(*(self.values + other.values))
         return NotImplemented
@@ -30,7 +31,7 @@ class Graphic(object):
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
         if isinstance(other, str):
             # For some reason mypy does not understand that T is string in this case
-            return cast(T, other + str(self))
+            return cast(T, str(self) + other)
         elif isinstance(other, Graphic):
             return Graphic(*(other.values + self.values))
         return NotImplemented
