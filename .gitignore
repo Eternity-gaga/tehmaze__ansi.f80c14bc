@@ -1,0 +1,12 @@
+._*
+*.pyc
+*.pyo
+*.swp
+MANIFEST
+build
+dist
+.tox
+*.egg-info
+.DS_Store
+.idea
+.dmypy.json
