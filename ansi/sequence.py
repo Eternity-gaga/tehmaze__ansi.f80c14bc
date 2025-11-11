@@ -16,7 +16,7 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+    def __call__(self, *vals: Union[int, str]) -> str: ...
 
 
 def sequence(letter: str, fields: int = 1,
