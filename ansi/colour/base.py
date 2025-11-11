@@ -26,11 +26,12 @@ class Graphic(object):
             return Graphic(*(self.values + other.values))
         return NotImplemented
 
-    def __radd__(self, other: T) -> T:
+    def __radd__(self, other: T) ->T:
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
+        """TODO: Implement this function"""
         if isinstance(other, str):
             # For some reason mypy does not understand that T is string in this case
-            return cast(T, other + str(self))
+            return cast(T, other + self.sequence)
         elif isinstance(other, Graphic):
             return Graphic(*(other.values + self.values))
         return NotImplemented
@@ -47,5 +48,6 @@ class Graphic(object):
         """Returns the formatted escape sequence with all values passed to this object."""
         return sequence('m', fields=-1)(*self.values)
 
-    def __str__(self) -> str:
+    def __str__(self) ->str:
+        """TODO: Implement this function"""
         return self.sequence
