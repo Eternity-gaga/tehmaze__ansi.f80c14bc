@@ -16,7 +16,17 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+
+    def __call__(self, *vals: Union[int, str, 'Graphic']) ->str:
+        """Generate an ANSI escape sequence from the given values.
+        
+        Args:
+            *vals: Values to include in the escape sequence (integers, strings, or Graphic objects)
+            
+        Returns:
+            str: The generated ANSI escape sequence
+        """
+        ...
 
 
 def sequence(letter: str, fields: int = 1,
@@ -26,7 +36,6 @@ def sequence(letter: str, fields: int = 1,
     def _sequence(*values: Union[int, str, "Graphic"]) -> str:
         if len(values) == 0:
             return ''
-        output = list(values)
         if fields >= 0 and len(output) > fields:
             raise ValueError('Invalid number of fields, got %d expected %d' %
                              (len(output), fields))
@@ -44,7 +53,17 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
+
+    def __call__(*args: str, **kwargs: Any) ->str:
+        """Generate an OSC (Operating System Command) sequence.
+        
+        The generated sequence will be in the format: OSC number;args;key=valueBEL
+        where args are positional arguments and key=value pairs come from keyword arguments.
+        
+        Returns:
+            str: The complete OSC escape sequence string.
+        """
+        ...
 
 
 def osc(number: Union[int, str]) -> OSCGenerator:
