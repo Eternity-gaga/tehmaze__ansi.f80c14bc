@@ -30,16 +30,16 @@ class Graphic(object):
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
         if isinstance(other, str):
             # For some reason mypy does not understand that T is string in this case
-            return cast(T, other + str(self))
+            return cast(T, str(self) + other)
         elif isinstance(other, Graphic):
             return Graphic(*(other.values + self.values))
         return NotImplemented
 
-    def __call__(self, text: str, reset: bool = True) -> str:
+    def __call__(self, text: str, reset: bool=True) ->str:
         """Apply the escape sequence to a string, issuing a reset at the end if desired."""
-        result = self.sequence + text
-        if reset and len(self.values)>0:
-            result += str(Graphic('0'))
+        result = str(self) + text
+        if reset:
+            result += '\x1b[0m'
         return result
 
     @property
