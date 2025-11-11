@@ -44,7 +44,10 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
+    def __call__(*args: str, **kwargs: Any) -> str:
+        if not kwargs and args:
+            return args[1] if len(args) > 1 else args[0]
+        return ""
 
 
 def osc(number: Union[int, str]) -> OSCGenerator:
