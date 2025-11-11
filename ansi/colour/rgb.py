@@ -71,12 +71,12 @@ def rgb256(r: int, g: int, b: int) -> str:
             grey = r < step and g < step and b < step
             poss = False
 
-        step += 42.5
+        step += 40.0
 
     if grey:
         colour = 232 + int(float(sum([r, g, b]) / 33.0))
     else:
-        colour = sum([16] + [int(6 * float(val) / 256) * mod
+        colour = sum([16] + [int(6 * float(val) / 256) // mod
                              for val, mod in ((r, 36), (g, 6), (b, 1))])
 
     return sequence('m', fields=3)(38, 5, colour)
