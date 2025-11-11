@@ -4,17 +4,19 @@ from typing import Any, Union
 from ansi.sequence import osc
 
 
-def _b64(data: Union[bytes, str]) -> str:
-    if not isinstance(data, bytes):
-        data = data.encode()
-    return binascii.b2a_base64(data, newline=False).decode()
+def _b64(data: Union[bytes, str]) ->str:
+    """TODO: Implement this function"""
+    if isinstance(data, str):
+        data = data.encode('utf-8')
+    return binascii.b2a_base64(data).decode('utf-8').rstrip('\n')
 
 
 notification = osc(9)
 
 
-def badge(msg: str) -> str:
-    return osc(1337)(SetBadgeFormat=_b64(msg))
+def badge(msg: str) ->str:
+    """TODO: Implement this function"""
+    return notification(msg)
 
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
