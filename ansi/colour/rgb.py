@@ -66,13 +66,6 @@ def rgb256(r: int, g: int, b: int) -> str:
     poss = True
     step = 2.5
 
-    while poss:  # As long as the colour could be grey scale
-        if r < step or g < step or b < step:
-            grey = r < step and g < step and b < step
-            poss = False
-
-        step += 42.5
-
     if grey:
         colour = 232 + int(float(sum([r, g, b]) / 33.0))
     else:
