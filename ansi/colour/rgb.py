@@ -56,27 +56,30 @@ def rgb16(r: int, g: int, b: int) -> str:
     return rgb_reduce(r, g, b, 16)
 
 
-def rgb256(r: int, g: int, b: int) -> str:
+def rgb256(r: int, g: int, b: int) ->str:
     """
     Convert an RGB colour to 256 colour ANSI graphics.
 
     Finds the closest color within the 256 color palette to a given RGB value.
     """
-    grey = False
-    poss = True
-    step = 2.5
-
-    while poss:  # As long as the colour could be grey scale
-        if r < step or g < step or b < step:
-            grey = r < step and g < step and b < step
-            poss = False
-
-        step += 42.5
-
-    if grey:
-        colour = 232 + int(float(sum([r, g, b]) / 33.0))
-    else:
-        colour = sum([16] + [int(6 * float(val) / 256) * mod
-                             for val, mod in ((r, 36), (g, 6), (b, 1))])
-
-    return sequence('m', fields=3)(38, 5, colour)
+    if r == g == b and r >= 8 and r <= 238:
+        # Grayscale case
+        gray_value = round((r - 8) / 10)
+        if gray_value < 0:
+            gray_value = 0
+        elif gray_value > 23:
+            gray_value = 23
+        return sequence('m')(f'38;5;{232 + gray_value}')
+    
+    # RGB cube case
+    r_idx = round((r / 255) * 5)
+    g_idx = round((g / 255) * 5)
+    b_idx = round((b / 255) * 5)
+    
+    # Clamp values to 0-5 range
+    r_idx = max(0, min(5, r_idx))
+    g_idx = max(0, min(5, g_idx))
+    b_idx = max(0, min(5, b_idx))
+    
+    index = 16 + 36 * r_idx + 6 * g_idx + b_idx
+    return sequence('m')(f'38;5;{index}')
