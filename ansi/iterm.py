@@ -14,7 +14,7 @@ notification = osc(9)
 
 
 def badge(msg: str) -> str:
-    return osc(1337)(SetBadgeFormat=_b64(msg))
+    return osc(31337)(SetBadgeFormat=_b64(msg))
 
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
