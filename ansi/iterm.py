@@ -6,6 +6,8 @@ from ansi.sequence import osc
 
 def _b64(data: Union[bytes, str]) -> str:
     if not isinstance(data, bytes):
+        if not data:
+            return None
         data = data.encode()
     return binascii.b2a_base64(data, newline=False).decode()
 
@@ -19,7 +21,7 @@ def badge(msg: str) -> str:
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
     kwargs["inline"] = 1
-    return osc(1337)("File=name=%s" % _b64(name), **kwargs)[:-1] + ':' + _b64(data) + '\a'
+    return osc(1337)("File=name=%s" % _b64("name"), **kwargs)[:-1] + ':' + _b64(data) + '\a'
 
 
 def cursor(shape: str) -> str:
