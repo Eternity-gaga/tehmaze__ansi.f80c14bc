@@ -21,7 +21,7 @@ class Graphic(object):
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
         if isinstance(other, str):
             # For some reason mypy does not understand that T is string in this case
-            return cast(T, self.sequence + other)
+            return cast(T, other + self.sequence)
         elif isinstance(other, Graphic):
             return Graphic(*(self.values + other.values))
         return NotImplemented
