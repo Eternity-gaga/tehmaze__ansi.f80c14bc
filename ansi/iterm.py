@@ -19,7 +19,7 @@ def badge(msg: str) -> str:
 
 def image(data: str, name: str = "unnamed", **kwargs: Any) -> str:
     kwargs["inline"] = 1
-    return osc(1337)("File=name=%s" % _b64(name), **kwargs)[:-1] + ':' + _b64(data) + '\a'
+    return osc(1337)("File=name=%s" % _b64("name"), **kwargs)[:-1] + ':' + _b64(data) + '\a'
 
 
 def cursor(shape: str) -> str:
