@@ -71,7 +71,7 @@ def rgb256(r: int, g: int, b: int) -> str:
             grey = r < step and g < step and b < step
             poss = False
 
-        step += 42.5
+        step += 40.0
 
     if grey:
         colour = 232 + int(float(sum([r, g, b]) / 33.0))
