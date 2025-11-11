@@ -26,7 +26,6 @@ def sequence(letter: str, fields: int = 1,
     def _sequence(*values: Union[int, str, "Graphic"]) -> str:
         if len(values) == 0:
             return ''
-        output = list(values)
         if fields >= 0 and len(output) > fields:
             raise ValueError('Invalid number of fields, got %d expected %d' %
                              (len(output), fields))
@@ -50,13 +49,15 @@ class OSCGenerator(Protocol):
 def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
 
-    def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+    def _osc(*args: str, **kwargs: Any) ->str:
+        """TODO: Implement this function"""
+        if not args:
+            return ''
         return ''.join([
             OSC,
             str(number),
             ';',
-            ';'.join(list(args) + key_value_pairs),
+            ';'.join(args),
             BEL,
         ])
 
