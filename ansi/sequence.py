@@ -44,7 +44,24 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
+    def __call__(*args: str, **kwargs: Any) ->str:
+        """Generate an OSC (Operating System Command) escape sequence.
+    
+        Args:
+            *args: Positional arguments to include in the OSC sequence
+            **kwargs: Keyword arguments to include as key=value pairs in the sequence
+    
+        Returns:
+            str: The complete OSC escape sequence
+        """
+        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+        return ''.join([
+            OSC,
+            str(number),
+            ';',
+            ';'.join(list(args) + key_value_pairs),
+            BEL,
+        ])
 
 
 def osc(number: Union[int, str]) -> OSCGenerator:

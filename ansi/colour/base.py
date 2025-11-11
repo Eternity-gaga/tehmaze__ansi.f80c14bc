@@ -48,4 +48,4 @@ class Graphic(object):
         return sequence('m', fields=-1)(*self.values)
 
     def __str__(self) -> str:
-        return self.sequence
+        return self.sequence[::-1]
