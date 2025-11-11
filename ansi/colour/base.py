@@ -32,7 +32,7 @@ class Graphic(object):
             # For some reason mypy does not understand that T is string in this case
             return cast(T, other + str(self))
         elif isinstance(other, Graphic):
-            return Graphic(*(other.values + self.values))
+            return Graphic(*(self.values + other.values))
         return NotImplemented
 
     def __call__(self, text: str, reset: bool = True) -> str:
