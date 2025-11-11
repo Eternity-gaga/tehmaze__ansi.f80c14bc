@@ -50,13 +50,15 @@ class OSCGenerator(Protocol):
 def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
 
-    def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+    def _osc(*args: str, **kwargs: Any) ->str:
+        """TODO: Implement this function"""
+        if not args:
+            return ''
         return ''.join([
             OSC,
             str(number),
             ';',
-            ';'.join(list(args) + key_value_pairs),
+            ';'.join(args),
             BEL,
         ])
 
