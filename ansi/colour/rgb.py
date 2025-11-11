@@ -47,12 +47,13 @@ def rgb8(r: int, g: int, b: int) -> str:
     return rgb_reduce(r, g, b, 8)
 
 
-def rgb16(r: int, g: int, b: int) -> str:
+def rgb16(r: int, g: int, b: int) ->str:
     """
     Convert an RGB colour to 16 colour ANSI graphics.
 
     Finds the closest color within the 16 color palette to a given RGB value.
     """
+    """TODO: Implement this function"""
     return rgb_reduce(r, g, b, 16)
 
 
