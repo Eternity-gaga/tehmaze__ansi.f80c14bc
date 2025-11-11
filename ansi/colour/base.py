@@ -47,5 +47,6 @@ class Graphic(object):
         """Returns the formatted escape sequence with all values passed to this object."""
         return sequence('m', fields=-1)(*self.values)
 
-    def __str__(self) -> str:
+    def __str__(self) ->str:
+        """TODO: Implement this function"""
         return self.sequence
