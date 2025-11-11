@@ -24,7 +24,7 @@ class Graphic(object):
             return cast(T, self.sequence + other)
         elif isinstance(other, Graphic):
             return Graphic(*(self.values + other.values))
-        return NotImplemented
+        return cast(T, self.sequence + other)
 
     def __radd__(self, other: T) -> T:
         """Append either a string to the escape sequence resulting in a new string, or combine with more commands."""
