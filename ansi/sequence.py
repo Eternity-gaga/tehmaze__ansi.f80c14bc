@@ -16,7 +16,17 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+
+    def __call__(self, *vals: Union[int, str, 'Graphic']) ->str:
+        """Generate an ANSI escape sequence from the given values.
+        
+        Args:
+            *vals: Values to include in the escape sequence (integers, strings, or Graphic objects)
+            
+        Returns:
+            str: The generated ANSI escape sequence
+        """
+        ...
 
 
 def sequence(letter: str, fields: int = 1,
