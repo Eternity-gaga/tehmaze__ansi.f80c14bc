@@ -51,7 +51,7 @@ def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
 
     def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+        key_value_pairs = ["%s:%s" % (k, v) for (k, v) in kwargs.items()]
         return ''.join([
             OSC,
             str(number),
