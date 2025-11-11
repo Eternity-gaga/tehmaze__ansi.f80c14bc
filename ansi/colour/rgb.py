@@ -20,7 +20,7 @@ def rgb_distance(rgb1: RGB, rgb2: RGB) -> int:
     """
     Calculate the distance between two RGB sequences.
     """
-    return sum(map(lambda c: (c[0] - c[1]) ** 2,
+    return sum(map(lambda c: abs(c[0] - c[1]),
                    zip(rgb1, rgb2)))
 
 
