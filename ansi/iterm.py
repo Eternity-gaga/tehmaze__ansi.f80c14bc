@@ -32,7 +32,8 @@ def cursorguide(on: Union[bool, str]) -> str:
     return osc(1337)(HighlightCursorLine=on)
 
 
-def attention(on: Union[bool, str]) -> str:
+def attention(on: Union[bool, str]) ->str:
+    """TODO: Implement this function"""
     if isinstance(on, bool):
         on = ['no', 'yes'][on]
     return osc(1337)(RequestAttention=on)
