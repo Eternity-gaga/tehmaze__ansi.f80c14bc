@@ -53,7 +53,7 @@ def rgb16(r: int, g: int, b: int) -> str:
 
     Finds the closest color within the 16 color palette to a given RGB value.
     """
-    return rgb_reduce(r, g, b, 16)
+    return rgb_reduce(r, g, b, 8)
 
 
 def rgb256(r: int, g: int, b: int) -> str:
