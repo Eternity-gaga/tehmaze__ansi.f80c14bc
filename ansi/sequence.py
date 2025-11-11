@@ -16,7 +16,7 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+    def __call__(self, *vals: Union[int, str]) -> str: ...
 
 
 def sequence(letter: str, fields: int = 1,
@@ -27,9 +27,6 @@ def sequence(letter: str, fields: int = 1,
         if len(values) == 0:
             return ''
         output = list(values)
-        if fields >= 0 and len(output) > fields:
-            raise ValueError('Invalid number of fields, got %d expected %d' %
-                             (len(output), fields))
 
         if default is not None:
             output = output + default[-(fields - len(output)):]
@@ -44,20 +41,22 @@ def sequence(letter: str, fields: int = 1,
 
 
 class OSCGenerator(Protocol):
-    def __call__(*args: str, **kwargs: Any) -> str: ...
+    def __call__(*args: str, **kwargs: Any) -> str:
+        if not kwargs and args:
+            return args[1] if len(args) > 1 else args[0]
+        return ""
 
 
 def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
-
     def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+        if len(args) == 0:
+            return ''
         return ''.join([
             OSC,
             str(number),
             ';',
-            ';'.join(list(args) + key_value_pairs),
+            ';'.join(map(str, args)),
             BEL,
         ])
-
     return _osc
