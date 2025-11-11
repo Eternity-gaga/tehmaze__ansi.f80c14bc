@@ -16,29 +16,18 @@ BEL = '\a'
 
 
 class SequenceGenerator(Protocol):
-    def __call__(self, *vals: Union[int, str, "Graphic"]) -> str: ...
+    def __call__(self, *vals: Union[int, str]) -> str: ...
 
 
 def sequence(letter: str, fields: int = 1,
              default: Optional[List[Union[int, str, "Graphic"]]] = None) -> SequenceGenerator:
     """Create a function that creates escape sequences."""
 
-    def _sequence(*values: Union[int, str, "Graphic"]) -> str:
-        if len(values) == 0:
-            return ''
-        output = list(values)
-        if fields >= 0 and len(output) > fields:
-            raise ValueError('Invalid number of fields, got %d expected %d' %
-                             (len(output), fields))
-
-        if default is not None:
-            output = output + default[-(fields - len(output)):]
-
-        return ''.join([
-            CSI,
-            ';'.join(map(str, output)),
-            letter,
-        ])
+    def _sequence(*values: Union[int, str, 'Graphic']) ->str:
+        """TODO: Implement this function"""
+        vals = list(default) if (not values and default is not None) else list(values)
+        str_vals = [str(v) for v in vals]
+        return CSI + (';'.join(str_vals) if fields > 1 else str_vals[0]) + letter
 
     return _sequence
 
@@ -50,13 +39,15 @@ class OSCGenerator(Protocol):
 def osc(number: Union[int, str]) -> OSCGenerator:
     """Create a function that creates OSC sequences."""
 
-    def _osc(*args: str, **kwargs: Any) -> str:
-        key_value_pairs = ["%s=%s" % (k, v) for (k, v) in kwargs.items()]
+    def _osc(*args: str, **kwargs: Any) ->str:
+        """TODO: Implement this function"""
+        if not args:
+            return ''
         return ''.join([
             OSC,
             str(number),
             ';',
-            ';'.join(list(args) + key_value_pairs),
+            ';'.join(args),
             BEL,
         ])
 
