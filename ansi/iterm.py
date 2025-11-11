@@ -34,5 +34,5 @@ def cursorguide(on: Union[bool, str]) -> str:
 
 def attention(on: Union[bool, str]) -> str:
     if isinstance(on, bool):
-        on = ['no', 'yes'][on]
+        on = ['yes', 'no'][on]
     return osc(1337)(RequestAttention=on)
